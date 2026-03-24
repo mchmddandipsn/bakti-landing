@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Selamat Hari Raya Idul Fitri 1447 H</title>
+  <style>
+    :root{--gold:#C9A84C;--gold-light:#F0D080;--gold-dark:#7A5C10;--green-dark:#0A2015;--cream:#FDF6E3;}
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#1A4A2E 0%,#0A2015 60%);
+         font-family:Georgia,serif;display:flex;align-items:center;justify-content:center;
+         overflow:hidden;position:relative;}
+    .stars{position:fixed;inset:0;pointer-events:none;z-index:0;}
+    .star{position:absolute;border-radius:50%;background:var(--gold-light);
+          animation:twinkle var(--dur,3s) ease-in-out infinite;opacity:0;}
+    @keyframes twinkle{0%,100%{opacity:0}50%{opacity:var(--op,.8)}}
+    .geo-border{position:fixed;inset:10px;border:1px solid rgba(201,168,76,.35);pointer-events:none;z-index:1;}
+    .geo-border::before{content:'';position:absolute;inset:5px;border:1px solid rgba(201,168,76,.15);}
+    .lanterns{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-around;pointer-events:none;z-index:3;}
+    .lantern{animation:swing 3s ease-in-out infinite;transform-origin:top center;}
+    .lantern:nth-child(2){animation-delay:.7s;}.lantern:nth-child(3){animation-delay:1.4s;}
+    @keyframes swing{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+    .lb{width:28px;height:52px;background:rgba(201,168,76,.18);border:1px solid rgba(201,168,76,.6);
+        border-radius:4px;display:flex;align-items:center;justify-content:center;margin-top:8px;}
+    .lg{width:14px;height:14px;border-radius:50%;background:radial-gradient(circle,rgba(240,208,128,.5),transparent);}
+    .ls{width:1px;height:8px;background:rgba(201,168,76,.6);margin:0 auto;}
+    .card{position:relative;z-index:10;text-align:center;padding:20px 32px 32px;max-width:440px;width:92vw;animation:fadeUp 1.2s ease both;}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:translateY(0)}}
+    .moon-wrap{display:inline-block;margin-bottom:8px;animation:floatMoon 4s ease-in-out infinite;}
+    @keyframes floatMoon{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+    .moon-wrap svg{width:90px;height:90px;filter:drop-shadow(0 0 16px rgba(201,168,76,.6));}
+    .arabic{font-size:clamp(22px,6vw,34px);color:var(--gold-light);letter-spacing:2px;line-height:1.5;
+            text-shadow:0 2px 14px rgba(201,168,76,.45);margin-bottom:4px;}
+    .divider{display:flex;align-items:center;gap:10px;margin:8px auto 12px;}
+    .line{flex:1;height:1px;background:linear-gradient(to right,transparent,var(--gold),transparent);}
+    .diamond{width:7px;height:7px;background:var(--gold);transform:rotate(45deg);}
+    .title{font-size:clamp(17px,5vw,26px);font-weight:bold;color:var(--gold);text-transform:uppercase;
+           letter-spacing:3px;line-height:1.3;text-shadow:0 0 28px rgba(201,168,76,.5);}
+    .subtitle{font-size:12px;color:rgba(253,246,227,.6);letter-spacing:4px;text-transform:uppercase;margin-top:6px;}
+    .message{font-size:clamp(14px,3.8vw,17px);color:var(--cream);line-height:1.9;margin:14px 0 18px;opacity:.9;}
+    .message small{font-size:.85em;opacity:.6;}
+    .countdown-wrap{display:flex;flex-direction:column;align-items:center;margin-bottom:14px;}
+    .ring{position:relative;width:64px;height:64px;}
+    .ring svg{transform:rotate(-90deg);}
+    .ring-bg{fill:none;stroke:rgba(201,168,76,.2);stroke-width:5;}
+    .ring-fg{fill:none;stroke:var(--gold);stroke-width:5;stroke-linecap:round;
+              stroke-dasharray:163;stroke-dashoffset:0;transition:stroke-dashoffset 1s linear;}
+    .ring-num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+               font-size:22px;font-weight:bold;color:var(--gold-light);}
+    .countdown-label{font-size:11px;color:rgba(253,246,227,.5);letter-spacing:2px;margin-top:4px;text-transform:uppercase;}
+    .btn-wrap{display:flex;flex-direction:column;gap:8px;align-items:center;}
+    .btn{display:inline-block;padding:13px 36px;
+         background:linear-gradient(135deg,var(--gold-dark),var(--gold),var(--gold-dark));
+         color:#0A2015;font-size:13px;font-weight:bold;letter-spacing:3px;text-transform:uppercase;
+         text-decoration:none;border-radius:2px;border:1px solid var(--gold-light);cursor:pointer;
+         animation:pulsBtn 2.5s ease-in-out infinite;transition:transform .2s;width:100%;max-width:280px;}
+    @keyframes pulsBtn{0%,100%{box-shadow:0 4px 24px rgba(201,168,76,.35)}50%{box-shadow:0 6px 36px rgba(201,168,76,.7)}}
+    .note{margin-top:10px;font-size:11px;color:rgba(253,246,227,.3);letter-spacing:1px;}
+    .dot{position:fixed;border-radius:50%;background:var(--gold);pointer-events:none;z-index:1;
+         animation:rise var(--d,8s) ease-in infinite var(--dl,0s);opacity:0;}
+    @keyframes rise{0%{opacity:0;transform:translateY(0)}10%{opacity:.4}90%{opacity:.1}100%{opacity:0;transform:translateY(-100vh)}}
+  </style>
+</head>
+<body>
+<div class="stars" id="stars"></div>
+<div id="dots"></div>
+<div class="geo-border"></div>
+<div class="lanterns">
+  <div class="lantern"><div class="ls"></div><div class="lb"><div class="lg"></div></div></div>
+  <div class="lantern"><div class="ls"></div><div class="lb"><div class="lg"></div></div></div>
+  <div class="lantern"><div class="ls"></div><div class="lb"><div class="lg"></div></div></div>
+</div>
+<div class="card">
+  <div class="moon-wrap">
+    <svg viewBox="0 0 110 110" fill="none">
+      <circle cx="55" cy="55" r="44" fill="rgba(201,168,76,0.06)"/>
+      <path d="M55 20C35 20 20 36 20 55C20 74 35 90 55 90C45 90 36 80 36 55C36 30 45 20 55 20Z" fill="#C9A84C" opacity=".9"/>
+      <path d="M55 20C72 20 85 36 85 55C85 74 72 90 55 90C67 82 72 70 72 55C72 40 67 28 55 20Z" fill="#C9A84C" opacity=".5"/>
+      <path d="M48 28C38 35 33 45 33 55C33 65 38 75 46 82C40 76 36 66 36 55C36 44 40 34 48 28Z" fill="#5A3A05" opacity=".4"/>
+      <polygon points="72,28 74,34 80,34 75,38 77,44 72,40 67,44 69,38 64,34 70,34" fill="#F0D080" opacity=".95"/>
+    </svg>
+  </div>
+  <div class="arabic">&#x062A;&#x064E;&#x0642;&#x064E;&#x0628;&#x064E;&#x0651;&#x0644;&#x064E; &#x0627;&#x0644;&#x0644;&#x0647;&#x064F; &#x0645;&#x0650;&#x0646;&#x064E;&#x0651;&#x0627; &#x0648;&#x064E;&#x0645;&#x0650;&#x0646;&#x0652;&#x0643;&#x064F;&#x0645;&#x0652;</div>
+  <div class="divider"><div class="line"></div><div class="diamond"></div><div class="line"></div></div>
+  <div class="title">Selamat Hari Raya<br>Idul Fitri</div>
+  <div class="subtitle">1 Syawal 1447 H &bull; PSN &bull; NPI</div>
+  <div class="message">Minal 'Aidin wal Faizin<br>Mohon Maaf Lahir &amp; Batin<br>
+    <small>&#8212; Semoga amal ibadah kita diterima Allah SWT &#8212;</small></div>
+  <div class="countdown-wrap">
+    <div class="ring">
+      <svg width="64" height="64" viewBox="0 0 64 64">
+        <circle class="ring-bg" cx="32" cy="32" r="26"/>
+        <circle class="ring-fg" id="ringFg" cx="32" cy="32" r="26"/>
+      </svg>
+      <div class="ring-num" id="cntNum">5</div>
+    </div>
+    <div class="countdown-label">Otomatis lanjut...</div>
+  </div>
+  <div class="btn-wrap">
+    <a class="btn" id="btnLanjut" href="#">&#10022;&nbsp; Klik Sekarang &nbsp;&#10022;</a>
+    <div class="note">Akses internet gratis &bull; Tidak perlu login</div>
+  </div>
+</div>
+<script>
+(function(){
+  /* Bintang */
+  var s=document.getElementById('stars');
+  for(var i=0;i<65;i++){
+    var el=document.createElement('div');el.className='star';
+    var sz=Math.random()*2.4+.8;
+    el.style.cssText='left:'+Math.random()*100+'%;top:'+Math.random()*100+'%;width:'+sz+'px;height:'+sz+'px;--dur:'+(2+Math.random()*4)+'s;--op:'+(0.4+Math.random()*0.6)+';animation-delay:'+(Math.random()*5)+'s;';
+    s.appendChild(el);
+  }
+  /* Titik naik */
+  var d=document.getElementById('dots');
+  for(var j=0;j<16;j++){
+    var dp=document.createElement('div');dp.className='dot';
+    var dsz=2+Math.random()*4;
+    dp.style.cssText='left:'+Math.random()*100+'%;bottom:'+Math.random()*10+'%;width:'+dsz+'px;height:'+dsz+'px;--d:'+(6+Math.random()*8)+'s;--dl:'+(Math.random()*8)+'s;';
+    d.appendChild(dp);
+  }
+
+  /* URL Instagram — diganti otomatis oleh script deploy */
+  var DEST = 'https://www.instagram.com/reel/DWHyJYyk4mw/?igsh=MWppb3Nrbmt3N281aA==';
+
+  /* Countdown + redirect langsung (tanpa hotspot) */
+  var total=5, remain=total, circumf=163;
+  var ring=document.getElementById('ringFg'), numEl=document.getElementById('cntNum');
+
+  function goNow(){ window.location.replace(DEST); }
+
+  setTimeout(function(){
+    ring.style.strokeDashoffset=0;
+    var t=setInterval(function(){
+      remain--;
+      numEl.textContent=remain;
+      ring.style.strokeDashoffset=circumf*(1-remain/total);
+      if(remain<=0){ clearInterval(t); goNow(); }
+    },1000);
+  },800);
+
+  document.getElementById('btnLanjut').onclick=function(e){ e.preventDefault(); goNow(); };
+})();
+</script>
+</body>
+</html>
